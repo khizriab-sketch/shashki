@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><title>Шашки &amp; Карты</title>
+<html lang="ru"><head><meta charset="utf-8"><title>Российские Шашки &amp; Карты</title>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
@@ -193,20 +193,39 @@ body{transition:background .6s}
 #g.d3 .bd{transform:perspective(900px) rotateX(36deg) scale(.95);transform-origin:50% 75%;margin:-10% 0 -2%;box-shadow:0 0 0 1px #fff3,0 0 0 6px #171717,0 16px 0 6px #0b0b0b,0 36px 50px #000c}
 #g.d3 .bd.hit{animation:shk3 .3s}
 @keyframes shk3{25%{transform:perspective(900px) rotateX(36deg) scale(.95) translate(-4px,2px)}50%{transform:perspective(900px) rotateX(36deg) scale(.95) translate(4px,-2px)}75%{transform:perspective(900px) rotateX(36deg) scale(.95) translate(-2px,0)}}
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}input{-webkit-user-select:text;user-select:text}
+.wh{--st:inset 0 -.5cqw .8cqw #0003,inset 0 .4cqw .5cqw #fffc,0 .3cqw 0 #d2d2d2,0 .6cqw 0 #c0c0c0,0 .9cqw 0 #aeaeae,0 1.2cqw 0 #9c9c9c,0 1.5cqw 0 #8a8a8a}
+.bl{--st:inset 0 0 0 1.5px #ffffff4d,inset 0 .4cqw .6cqw #ffffff22,0 .3cqw 0 #2b2b2b,0 .6cqw 0 #202020,0 .9cqw 0 #171717,0 1.2cqw 0 #0e0e0e,0 1.5cqw 0 #050505}
+.p.q.wh{--st:inset 0 -.5cqw .8cqw #0003,inset 0 .4cqw .5cqw #fffc,0 .3cqw 0 #d2d2d2,0 .6cqw 0 #c0c0c0,0 .9cqw 0 #aeaeae,0 1.2cqw 0 #9c9c9c,0 1.5cqw 0 #8a8a8a,0 1.8cqw 0 #7a7a7a,0 2.1cqw 0 #6a6a6a}
+.p.q.bl{--st:inset 0 0 0 1.5px #ffffff4d,inset 0 .4cqw .6cqw #ffffff22,0 .3cqw 0 #2b2b2b,0 .6cqw 0 #202020,0 .9cqw 0 #171717,0 1.2cqw 0 #0e0e0e,0 1.5cqw 0 #050505,0 1.8cqw 0 #1c1c1c,0 2.1cqw 0 #000}
+.p.p.p b{box-shadow:var(--st),0 3cqw 2cqw #000b}
+.p.p.p.sel b,.p.p.p.mov b{box-shadow:var(--st),0 5cqw 3.5cqw #000a}
+.cd{font-size:calc(min(15vw,62px)*.24)}
+.cd .ix{position:absolute;left:.28em;top:.2em;display:flex;flex-direction:column;align-items:center;line-height:1}
+.cd .ix b{position:static;font-size:1em}.cd .ix s{text-decoration:none;font-size:.95em}
+.cd .ix.bx{left:auto;top:auto;right:.28em;bottom:.2em;transform:rotate(180deg)}
+.cd .pp{position:absolute;inset:17% 26%}.cd .pp s{position:absolute;text-decoration:none;transform:translate(-50%,-50%);font-size:1.12em;line-height:1}.cd .pp s.u{transform:translate(-50%,-50%) rotate(180deg)}
+.cd.ac i{font-size:2.7em}.cd.fc::before{display:none}
+.cd .fgw{position:absolute;inset:15% 17%;border-radius:4px;border:1.5px solid #d99a1b;background:color-mix(in srgb,currentColor 9%,#fff);display:grid;place-items:end center;overflow:hidden}
+.cd .fgw svg{width:96%;height:auto;display:block}
+.pr{width:calc(min(15vw,62px) + 14px);height:calc(min(15vw,62px)*1.4 + 32px)}.pr .cd+.cd{left:14px;top:32px}
+#dh{flex-direction:column;align-items:center;gap:6px}.hrw{display:flex;justify-content:center}
+.bt{touch-action:manipulation}
+#intro h1{flex-direction:column;align-items:center;font-size:30px;text-align:center}.wl{display:flex}
 .cd.sh{animation:shk .3s}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 </style></head><body>
-<main id="menu"><div class="hr"><button class="chip" id="pc"></button><button class="chip" id="sb">⚙</button></div><div class="logo"><i class="dot wh"></i><i class="dot bl"></i></div><h1 style="font-size:40px">Шашки &amp; Карты</h1><p class="sub" id="sub">Русские шашки с «фуком»</p>
+<main id="menu"><div class="hr"><button class="chip" id="pc"></button><button class="chip" id="sb">⚙</button></div><div class="logo"><i class="dot wh"></i><i class="dot bl"></i></div><h1 style="font-size:32px;line-height:1.08">Российские Шашки &amp; Карты</h1><p class="sub" id="sub">Русские шашки с «фуком»</p>
 <div class="seg chm" id="lv"><button data-l="1">Лёгкий</button><button data-l="2" class="on">Средний</button><button data-l="3">Сложный</button></div>
 <button class="big o chm" id="pr" hidden>Продолжить партию</button><button class="big o" id="pi" hidden>Установить приложение</button><button class="big chm" id="pb">Играть с ботом</button>
 <button class="big o chm" id="p2">Вдвоём на одном телефоне</button><button class="big o chm" id="po">Играть по ссылке (онлайн)</button>
-<p class="sub" id="sc" style="margin:18px 0 0"></p><div class="dum"><div class="seg" id="vr"><button data-v="0" class="on">Подкидной</button><button data-v="1">Переводной</button></div><div class="seg" id="nb"><button data-n="1">1 бот</button><button data-n="2" class="on">2 бота</button><button data-n="3">3 бота</button></div><button class="big" id="dpb">Играть с ботами</button><div class="seg" id="np"><button data-n="2" class="on">2 игрока</button><button data-n="3">3 игрока</button></div><button class="big o" id="dpo">Создать онлайн-партию</button><ul class="rules"><li>36 карт, козырь открыт под колодой.</li><li>Отбивай старшей картой той же масти или козырем.</li><li>Не можешь отбить — нажми «Беру».</li><li>Переводной: пока ты ничем не отбился, можешь передать атаку соседу картой того же достоинства (нужно от 3 игроков).</li><li>Кто последним остался с картами, тот дурак.</li></ul></div><ul class="rules chm">
-<li>Бить необязательно. Если шашка могла бить и не побила, соперник может «фукнуть»: нажми на неё, и она снимется. Не заметил — игра идёт дальше.</li>
+<p class="sub" id="sc" style="margin:18px 0 0"></p><div class="dum"><div class="seg" id="vr"><button data-v="0" class="on">Подкидной</button><button data-v="1">Переводной</button></div><div class="seg" id="nb"><button data-n="1">1 бот</button><button data-n="2" class="on">2 бота</button><button data-n="3">3 бота</button></div><button class="big" id="dpb">Играть с ботами</button><div class="seg" id="np"><button data-n="2" class="on">2 игрока</button><button data-n="3">3 игрока</button></div><div class="seg" id="ch2"><button data-c="0" class="on">Честная игра</button><button data-c="1">Жульничество</button></div><button class="big o" id="dpo">Создать онлайн-партию</button><ul class="rules"><li>36 карт, козырь открыт под колодой.</li><li>Отбивай старшей картой той же масти или козырем.</li><li>Не можешь отбить — нажми «Беру».</li><li>Переводной: пока ты ничем не отбился, можешь передать атаку соседу картой того же достоинства (нужно от 3 игроков).</li><li>Онлайн с жульничеством: удерживай карту, чтобы сходить нечестно. Заметил такое у других — жми «Поймал!».</li><li>Кто последним остался с картами, тот дурак.</li></ul></div><ul class="rules chm">
+<li>Бить обязательно. Если соперник пропустил взятие и ты заметил, нажми «Замечание»: его ход вернётся, и он обязан бить. Не заметил — игра идёт дальше.</li>
 <li>Дойдя до последнего ряда соперника, шашка становится дамкой. Она ходит и бьёт через всю доску, в любую сторону.</li>
 <li>Бить назад можно любой шашкой. Серию взятий нужно закончить.</li>
 <li>Белые ходят первыми.</li></ul><p class="cr2">nova's games · Made with Claude</p></main>
 <section id="g" hidden><div class="bar" id="top"></div><div class="bd"><div id="cells"></div><div id="pl"></div></div><div class="bar" id="bot"></div>
-<p id="st"></p><div id="em" hidden></div><div class="ctl"><button id="bm">Выйти</button><button id="br">Заново</button><button id="bf">Повернуть</button><button id="bh">Подсказка</button><button id="bs">Звук</button><button id="bu">Назад</button><button id="bt">Тема</button><button id="b3">3D</button></div></section>
-<section id="dg" hidden><div class="bar on" style="justify-content:space-between"><b id="dtr"></b><span id="dst"></span></div><div id="dbt"></div><div id="dmid"><div id="ddk"></div><div id="dtb"></div></div><div id="dh"></div><div class="ctl"><button id="dx">Выйти</button><button id="dr">Заново</button><button id="dhn">Подсказка</button><button id="dpa" hidden>Бито</button><button id="dtk" hidden>Беру</button></div></section>
+<p id="st"></p><div id="em" hidden></div><div class="ctl"><button id="bm">Выйти</button><button id="br">Заново</button><button id="bf">Повернуть</button><button id="bh">Подсказка</button><button id="bs">Звук</button><button id="bu">Назад</button><button id="bt">Тема</button><button id="b3">3D</button><button id="brm">Замечание</button></div></section>
+<section id="dg" hidden><div class="bar on" style="justify-content:space-between"><b id="dtr"></b><span id="dst"></span></div><div id="dbt"></div><div id="dmid"><div id="ddk"></div><div id="dtb"></div></div><div id="dh"></div><div class="ctl"><button id="dx">Выйти</button><button id="dr">Заново</button><button id="dhn">Подсказка</button><button id="dcatch" hidden>Поймал!</button><button id="dpa" hidden>Бито</button><button id="dtk" hidden>Беру</button></div></section>
 <div id="se" class="ovl" hidden><div><h2>Режим</h2><div class="seg" id="ms"><button data-m="ch">♟ Шашки</button><button data-m="du">🂡 Дурак</button></div><h2>Тема</h2><div id="ths"></div><h2>Рубашка карт</h2><div id="cbs"></div><h2>Настройки</h2><div id="tg"></div><button class="big" id="sy">Готово</button></div></div>
 <div id="dl" class="ovl" hidden style="z-index:50"><div><h2 id="dt"></h2><input id="di"><button class="big" id="dy">Готово</button><button class="big o" id="dn">Отмена</button></div></div><div id="wp"></div>
 <div id="ov" hidden><div><h2 id="ot"></h2><button class="big" id="oa">Играть ещё</button><button class="big o" id="om">В меню</button></div></div>
@@ -236,7 +255,7 @@ if(k)for(let j=0;j<8;j++){const a=(j*45+Math.random()*30)*Math.PI/180,d=(.5+Math
 e.innerHTML=h;$('#pl').append(e);setTimeout(()=>e.remove(),700)}
 function conf(){for(let i=0;i<40;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}vw;background:${i%2?'#fff':'#777'};animation-duration:${1.8+Math.random()*1.6}s;animation-delay:${Math.random()*.6}s`;document.body.append(e);setTimeout(()=>e.remove(),4500)}}
 function hint(){if(mode=='net')return toast('В онлайне недоступно');if(over||busy||cur||(mode=='bot'&&turn<0))return;let best=-1e9,m;for(const x of mv(b,turn)){const s=-S(app(b,x),-turn,3,-1e9,-best);if(s>best){best=s;m=x}}if(m){sel=m.f;render();toast('Попробуй этой шашкой')}}
-function init(){gid++;b=Array(64).fill(0);ids=Array(64).fill(null);E={};nid=0;$('#pl').innerHTML='';
+function init(){gid++;FORCE=0;b=Array(64).fill(0);ids=Array(64).fill(null);E={};nid=0;$('#pl').innerHTML='';
 for(let r=0;r<8;r++)for(let c=0;c<8;c++)if((r+c)%2){const i=r*8+c;if(r<3)b[i]=-1;if(r>4)b[i]=1;
 if(b[i]){const e=document.createElement('div');e.className='p in '+(b[i]>0?'wh':'bl');e.innerHTML=`<b style="animation-delay:${(r+c)*30}ms"></b>`;e.style.transform=pos(i);$('#pl').append(e);E[ids[i]=++nid]=e}}
 turn=1;sel=null;cur=null;missed=[];last=[];over=0;busy=0;hist=[];qm=draw=rcd=0;$('#ov').hidden=1;document.querySelectorAll('.cf').forEach(e=>e.remove());
@@ -268,7 +287,7 @@ function ev(b){let s=0;for(let i=0;i<64;i++){const p=b[i];if(!p)continue;const r
 function S(b,col,d,a,be){if(!d)return col*ev(b);const ms=mv(b,col);if(!ms.length)return-1e5-d;
 let best=-1e9;for(const m of ms){const s=-S(app(b,m),-col,d-1,-be,-a);if(s>best)best=s;if(best>a)a=best;if(a>=be)break}return best}
 function toast(s){const t=$('#t');t.textContent=s;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2800)}
-function fin(m){if(mode=='net'&&turn==my)netSend({t:'m',m});hist.push({b:b.slice(),turn,missed:missed.slice(),last:last.slice(),qm});
+function fin(m){FORCE=0;if(mode=='net'&&turn==my)netSend({t:'m',m});hist.push({b:b.slice(),turn,missed:missed.slice(),last:last.slice(),qm});
 if(m.c.length||Math.abs(b[m.f])==1)qm=0;else qm++;
 const col=turn,g=gen(b,col);missed=[];
 if(!m.c.length&&g.caps.length)missed=[...new Set(g.caps.map(x=>x.f))].map(f=>f==m.f?m.p[0]:f);
@@ -291,7 +310,7 @@ if(missed.length&&Math.random()<P[lvl-1]){huff(missed[Math.random()*missed.lengt
 bm()}
 function bm(){const g=gen(b,-1);let ms=g.caps.length?g.caps:g.sims;
 if(!ms.length){over=1;busy=0;render();return showOv()}
-if(lvl==1&&g.caps.length&&g.sims.length&&Math.random()<.3)ms=g.sims;
+if(lvl==1&&g.caps.length&&g.sims.length&&Math.random()<.3&&!FORCE)ms=g.sims;
 let m;if(lvl==1)m=ms[Math.random()*ms.length|0];
 else{let best=-1e9;const d=lvl==2?4:6;ms=ms.slice().sort(()=>Math.random()-.5);
 for(const x of ms){const s=-S(app(b,x),1,d-1,-1e9,-best);if(s>best){best=s;m=x}}}
@@ -299,17 +318,17 @@ fin(m)}
 function step(i){const n=cur.k,ms=cur.ms.filter(m=>m.p[n]==i);if(!ms.length)return;
 cur.path.push(i);cur.cp.push(ms[0].c[n]);cur.k++;cur.ms=ms;
 const full=ms.find(m=>m.p.length==cur.k);full?fin(full):render()}
-function tap(i){if(over||busy||mode=='net'&&turn!=my)return;const p=b[i],g=gen(b,turn);
+function tap(i){if(over||busy||mode=='net'&&turn!=my)return;const p=b[i],g=gen(b,turn);if(FORCE)g.sims=[];
 if(cur){if(i==cur.ms[0].f){cur=null;sel=i;render();return}return step(i)}
 if(p*turn>0){sel=i;beep(620,.05,'sine',.05);render();return}
 if(sel!=null){if(g.caps.some(m=>m.f==sel&&m.p[0]==i)){cur={ms:g.caps.filter(m=>m.f==sel),k:0,path:[],cp:[]};return step(i)}
 const sm=g.sims.find(m=>m.f==sel&&m.p[0]==i);if(sm)return fin(sm)}
-if(p*turn<0&&missed.includes(i)){huff(i);ach('huff');netSend({t:'h',i});toast('Фук! Шашка снята. Теперь твой ход');render();return}
+if(p*turn<0&&missed.includes(i)){render();return}
 sel=null;render()}
 const res=()=>draw?'Ничья':mode=='net'?(turn!=my?'Ты победил!':'Соперник победил'):mode=='bot'?(turn<0?'Ты победил!':'Победил бот'):(turn<0?'Победили белые':'Победили чёрные');
 function showOv(){setTimeout(()=>{if(!over)return;$('#ot').textContent=res();$('#ov').hidden=0;if(mode!='two'&&!rcd){rcd=1;stat(draw?'d':(mode=='net'?turn!=my:turn<0)?'w':'l')}
 if(!draw&&(mode!='bot'||turn<0)){conf();[523,659,784,1047].forEach((f,k)=>setTimeout(()=>beep(f,.25,'triangle',.1),k*130))}else beep(200,.5,'sawtooth',.06,80)},500)}
-function render(){const g=over?{caps:[],sims:[]}:gen(b,turn),ds={};
+function render(){const g=over?{caps:[],sims:[]}:gen(b,turn),ds={};if(FORCE)g.sims=[];
 if(cur)cur.ms.forEach(m=>ds[m.p[cur.k]]='cp');
 else if(sel!=null){g.sims.forEach(m=>m.f==sel&&(ds[m.p[0]]='mv'));g.caps.forEach(m=>m.f==sel&&(ds[m.p[0]]='cp'))}
 let h='';
@@ -320,7 +339,7 @@ ids.forEach((id,i)=>{const e=id&&E[id];if(!e)return;e.style.transform=pos(i);e.c
 const bt=mode=='bot',W=[mode=='net'?(my>0?'Ты':on):bt?'Ты':'Белые',b.filter(x=>x>0).length,turn>0,'wh'],B=[mode=='net'?(my<0?'Ты':on):bt?'Бот':'Чёрные',b.filter(x=>x<0).length,turn<0,'bl'];
 const bar=(id,x)=>{$(id).className='bar'+(x[2]&&!over?' on':'');$(id).innerHTML=`<i class="dot ${x[3]}"></i>${x[0]} · ${x[1]}<small style="opacity:.5;font-weight:500">${x[1]<12?' · потеряно '+(12-x[1]):''}</small>`};
 bar('#top',flip?W:B);bar('#bot',flip?B:W);
-$('#st').textContent=over?res():cur?'Продолжай бить':mode=='net'&&turn!=my?'Ход соперника':bt&&turn<0?'Бот думает…':'Ход '+(turn>0?'белых':'чёрных')}
+$('#st').textContent=over?res():cur?'Продолжай бить':FORCE?'Замечание: бей обязательно':mode=='net'&&turn!=my?'Ход соперника':bt&&turn<0?'Бот думает…':'Ход '+(turn>0?'белых':'чёрных')}
 function go(m,c){mode=m;my=c||1;flip=my<0?1:0;$('#em').hidden=m!='net';$('#menu').hidden=1;$('#g').hidden=0;init()}
 const menu=()=>{$('#dg').hidden=1;netClose();chkSv();$('#ov').hidden=1;$('#g').hidden=1;$('#menu').hidden=0};
 $('#lv').onclick=e=>{const l=e.target.dataset.l;if(!l)return;lvl=+l;[...$('#lv').children].forEach(x=>x.classList.toggle('on',x.dataset.l==l))};
@@ -333,7 +352,7 @@ $('#bt').onclick=()=>{th=(th+1)%12;try{localStorage.th=th}catch(e){}setTh();toas
 function lab(){if(!CF.co)return;const cs=$('#cells').children;for(let k=0;k<8;k++){const a=cs[56+k],c=cs[k*8];a.insertAdjacentHTML('beforeend',`<em class="n">${'abcdefgh'[+a.dataset.i&7]}</em>`);c.insertAdjacentHTML('beforeend',`<em class="r">${8-(+c.dataset.i>>3)}</em>`)}}
 function build(){ids=Array(64).fill(null);E={};$('#pl').innerHTML='';b.forEach((p,i)=>{if(!p)return;const e=document.createElement('div'),k=Math.abs(p)>1;e.className='p '+(p>0?'wh':'bl')+(k?' q':'');e.innerHTML='<b>'+(k?CR:'')+'</b>';e.style.transform=pos(i);$('#pl').append(e);E[ids[i]=++nid]=e})}
 function undo(){if(mode=='net')return toast('В онлайне недоступно');if(busy||!hist.length)return;let s;do{s=hist.pop()}while(mode=='bot'&&s.turn!=1&&hist.length);
-b=s.b.slice();turn=s.turn;missed=s.missed;last=s.last;qm=s.qm;over=draw=0;sel=cur=null;build();$('#ov').hidden=1;render();beep(330,.12,'triangle',.08,220)}
+FORCE=0;b=s.b.slice();turn=s.turn;missed=s.missed;last=s.last;qm=s.qm;over=draw=0;sel=cur=null;build();$('#ov').hidden=1;render();beep(330,.12,'triangle',.08,220)}
 function stat(k){try{const s=JSON.parse(localStorage.chk||'{}');if(k){s[k]=(s[k]||0)+1;localStorage.chk=JSON.stringify(s)}$('#sc').textContent=`Против бота: побед ${s.w||0} · поражений ${s.l||0} · ничьих ${s.d||0}`}catch(e){}}
 function save(){if(mode=='net')return;try{localStorage.sv=over?'':JSON.stringify({b,turn,mode,lvl,missed,qm})}catch(e){}}
 function chkSv(){try{$('#pr').hidden=!localStorage.sv}catch(e){}}
@@ -342,7 +361,7 @@ $('#b3').onclick=()=>$('#b3').classList.toggle('act',$('#g').classList.toggle('d
 function ask(t,s,y,f){$('#ct').textContent=t;$('#cs').textContent=s;$('#cy').textContent=y;cb=f;$('#cd').hidden=0}
 $('#cy').onclick=()=>{$('#cd').hidden=1;cb&&cb()};$('#cn').onclick=()=>$('#cd').hidden=1;
 $('#cd').onclick=e=>{if(e.target.id=='cd')$('#cd').hidden=1};
-document.addEventListener('pointerdown',e=>{const k=e.target.closest&&e.target.closest('button');if(!k)return;const r=k.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,i=document.createElement('i');i.className='rp';i.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;k.append(i);setTimeout(()=>i.remove(),650);k.classList.remove('hop');void k.offsetWidth;k.classList.add('hop');setTimeout(()=>k.classList.remove('hop'),560);navigator.vibrate&&navigator.vibrate(8);beep(480,.05,'sine',.04)});
+document.addEventListener('pointerdown',e=>{const k=e.target.closest&&e.target.closest('button');if(!k)return;const r=k.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,i=document.createElement('i');i.className='rp';i.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;k.append(i);setTimeout(()=>i.remove(),650);navigator.vibrate&&navigator.vibrate(8);beep(480,.05,'sine',.04)});
 setTh();stat();chkSv();$('#bs').onclick=e=>{snd=SETS().snd=!snd;sv2();e.target.classList.toggle('off',!snd);e.target.textContent=snd?'Звук':'Без звука'};
 $('#cells').onclick=e=>{const c=e.target.closest('.c');if(c)tap(+c.dataset.i)};
 let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#pi').hidden=0});
@@ -397,14 +416,14 @@ $('#oc').onclick=()=>{const u=$('#ol-l').value;if(navigator.share)navigator.shar
 try{var _v=navigator.vibrate&&navigator.vibrate.bind(navigator);navigator.vibrate=function(){return CF&&CF.vib&&_v?_v.apply(null,arguments):false}}catch(e){}
 CF=SETS();CF.cb=CF.cb||0;snd=CF.snd?1:0;if(!snd){$('#bs').classList.add('off');$('#bs').textContent='Без звука'}hdr();
 $('#it').innerHTML=[...'Шашки & Карты'].map((c,i)=>`<span style="--i:${i}">${c==' '?'&nbsp;':c=='&'?'&amp;':c}</span>`).join('');
-setTimeout(()=>$('#intro').classList.add('out'),3000);setTimeout(()=>$('#intro').remove(),3700);$('#intro').onclick=()=>$('#intro').classList.add('out');
+setTimeout(()=>$('#intro').classList.add('out'),2800);setTimeout(()=>$('#intro').remove(),3500);$('#intro').onclick=()=>$('#intro').classList.add('out');
 if(/^#r=/.test(location.hash)){const id=location.hash.slice(3);history.replaceState(null,'',location.pathname);setTimeout(()=>join(id),2500)}
 var MD='ch',DK,NB=2,dgid=0,ME=0,HS=[0],DN=null,VR=0,HC=null,HT=null,HF=null,HTT=null,DS=['♠','♥','♦','♣'],DR=['6','7','8','9','10','В','Д','К','Т'],TC=[['#dedede','#2c2c2c'],['#efefef','#707070'],['#ecd5a8','#8a5632'],['#c9d6e8','#26364f'],['#e6f1e4','#2f6b4f'],['#f6dccc','#8a3b4a'],['#3a2d63','#120d24'],['#f8e1ea','#9c4a6a'],['#e3f4fa','#3a6f8a'],['#f3e6bf','#6b5420'],['#f0d4cd','#5b1f1a'],['#e0f5ee','#2d6b5c']];
-var FG={5:'<svg viewBox="0 0 40 50"><path fill="currentColor" d="M6 49c0-10 6-15 14-15s14 5 14 15z"/><circle cx="20" cy="24" r="8" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="16.8" cy="23" r="1.1" fill="currentColor"/><circle cx="23.2" cy="23" r="1.1" fill="currentColor"/><path d="M17 27.5q3 2.2 6 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path fill="currentColor" d="M10 21c1-9 5-13 11-13 6 0 10 4 10 12-4-3-8-4-12-4-3 0-6 2-9 5z"/><path fill="#d99a1b" stroke="currentColor" stroke-width="1.2" d="M26 11c4-7 11-8 13-4-3 0-6 2-8 7z"/></svg>',
-6:'<svg viewBox="0 0 40 50"><path fill="currentColor" d="M5 49c0-10 7-15 15-15s15 5 15 15z"/><path fill="currentColor" d="M8 27c0-11 5-18 12-18s12 7 12 18c0 8-2 12-4 14l-3-3c1-4 1-7 1-10H14c0 3 0 6 1 10l-3 3c-2-2-4-6-4-14z"/><circle cx="20" cy="24" r="7.5" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="16.8" cy="23" r="1.1" fill="currentColor"/><circle cx="23.2" cy="23" r="1.1" fill="currentColor"/><path d="M17 27.5q3 2.2 6 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path fill="#d99a1b" stroke="currentColor" stroke-width="1.2" d="M12 15l2-8 3 4 3-6 3 6 3-4 2 8z"/><circle cx="20" cy="41" r="2.2" fill="#d99a1b"/></svg>',
-7:'<svg viewBox="0 0 40 50"><path fill="currentColor" d="M6 49c0-10 6-15 14-15s14 5 14 15z"/><circle cx="20" cy="24" r="8.5" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="16.8" cy="23" r="1.1" fill="currentColor"/><circle cx="23.2" cy="23" r="1.1" fill="currentColor"/><path fill="currentColor" d="M11.5 25c0 9 3.5 15 8.5 15s8.5-6 8.5-15c-2 4-5 6-8.5 6s-6.5-2-8.5-6z"/><path d="M15 28q2.5-2.4 5 0 2.5-2.4 5 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path fill="#d99a1b" stroke="currentColor" stroke-width="1.2" d="M10 17l2-10 5 5 3-8 3 8 5-5 2 10z"/></svg>'};
+var FG={5:'<svg viewBox="0 0 40 50"><path fill="currentColor" d="M4 50c0-10 7-16 16-16s16 6 16 16z"/><path fill="#d99a1b" d="M10 35l5 3 5-3 5 3 5-3-1.5 4-3.5 1-5-3-5 3-3.5-1z"/><circle cx="20" cy="23" r="8" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="16.8" cy="22.5" r="1.1" fill="currentColor"/><circle cx="23.2" cy="22.5" r="1.1" fill="currentColor"/><path d="M17 27q3 2.2 6 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path fill="currentColor" d="M10 20c1-9 5-13 11-13 6 0 10 4 10 12-4-3-8-4-12-4-3 0-6 2-9 5z"/><path fill="#d99a1b" stroke="currentColor" stroke-width="1.2" d="M26 10c4-7 11-8 13-4-3 0-6 2-8 7z"/><path d="M5 30v16M2 33h6" stroke="#d99a1b" stroke-width="2" stroke-linecap="round" fill="none"/></svg>',
+6:'<svg viewBox="0 0 40 50"><path fill="currentColor" d="M5 50c0-10 7-15 15-15s15 5 15 15z"/><path fill="currentColor" d="M8 27c0-11 5-18 12-18s12 7 12 18c0 8-2 12-4 14l-3-3c1-4 1-7 1-10H14c0 3 0 6 1 10l-3 3c-2-2-4-6-4-14z"/><circle cx="20" cy="24" r="7.5" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="16.8" cy="23" r="1.1" fill="currentColor"/><circle cx="23.2" cy="23" r="1.1" fill="currentColor"/><path d="M17 27.5q3 2.2 6 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path fill="#d99a1b" stroke="currentColor" stroke-width="1.2" d="M12 15l2-8 3 4 3-6 3 6 3-4 2 8z"/><circle cx="20" cy="9" r="1.5" fill="#c62828"/><path d="M14 39q6 4 12 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="1 3" stroke-linecap="round"/><circle cx="20" cy="44" r="2.4" fill="#d99a1b"/></svg>',
+7:'<svg viewBox="0 0 40 50"><path fill="currentColor" d="M4 50c0-11 7-16 16-16s16 5 16 16z"/><path fill="#d99a1b" d="M15 34h10l-5 9z"/><circle cx="20" cy="24" r="8.5" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="16.8" cy="23" r="1.1" fill="currentColor"/><circle cx="23.2" cy="23" r="1.1" fill="currentColor"/><path fill="currentColor" d="M11.5 25c0 9 3.5 15 8.5 15s8.5-6 8.5-15c-2 4-5 6-8.5 6s-6.5-2-8.5-6z"/><path d="M15 28q2.5-2.4 5 0 2.5-2.4 5 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path fill="#d99a1b" stroke="currentColor" stroke-width="1.2" d="M10 17l2-10 5 5 3-8 3 8 5-5 2 10z"/><circle cx="20" cy="10.5" r="1.6" fill="#c62828"/><path d="M35 26v22" stroke="#d99a1b" stroke-width="2"/><circle cx="35" cy="24" r="2.6" fill="#d99a1b"/></svg>'};
 var PO={config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'},{urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},{urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}]}};
-Object.assign(AN,{games10:'10 партий сыграно',r100:'Рейтинг 100',photo:'Своя аватарка',theme:'Сменил тему',duwin:'Победа в Дураке',du3:'Победа над тремя ботами',night:'Ночной игрок'});
+Object.assign(AN,{huff:'Заметил нарушение',games10:'10 партий сыграно',r100:'Рейтинг 100',photo:'Своя аватарка',theme:'Сменил тему',duwin:'Победа в Дураке',du3:'Победа над тремя ботами',night:'Ночной игрок'});
 function dlg(t,v){return new Promise(r=>{$('#dt').textContent=t;const i=$('#di');i.value=v||'';$('#dl').hidden=0;setTimeout(()=>i.focus(),60);const f=x=>{$('#dl').hidden=1;r(x)};$('#dy').onclick=()=>f(i.value);$('#dn').onclick=()=>f(null)})}
 function avh(p){return p.img?`<img class="ai" src="${p.img}">`:p.av}
 function hdr(){const p=pr();$('#pc').innerHTML=`${avh(p)} ${PRO().c} · ${rank(p.r)} · ${p.r}`;$('#sc').textContent=`Побед ${p.w||0} · поражений ${p.l||0} · ничьих ${p.d||0} · серия ${p.s||0}`}
@@ -429,7 +448,7 @@ $('#ths').onclick=e=>{const b=e.target.closest('button');if(!b)return;th=+b.data
 $('#cbs').onclick=e=>{const b=e.target.closest('button');if(!b)return;CF.cb=+b.dataset.cb;sv2();seR()};
 $('#tg').onclick=e=>{const k=e.target.dataset.k;if(!k)return;CF[k]=CF[k]?0:1;if(k=='snd'){snd=CF.snd;$('#bs').classList.toggle('off',!snd);$('#bs').textContent=snd?'Звук':'Без звука'}sv2();seR()};
 $('#sb').onclick=()=>{seR();$('#se').hidden=0};$('#sy').onclick=()=>$('#se').hidden=1;
-function setMd(m){MD=m;document.body.dataset.md=m;$('#sub').textContent=m=='du'?'Подкидной дурак · 36 карт':'Русские шашки с «фуком»'}
+function setMd(m){MD=m;document.body.dataset.md=m;$('#sub').textContent=m=='du'?'Подкидной и переводной · 36 карт':'Шашки: бить обязательно'}
 $('#ms').onclick=e=>{const m=e.target.dataset.m;if(!m||m==MD)return;const w=$('#wp'),r=e.target.getBoundingClientRect();w.style.setProperty('--x',r.left+r.width/2+'px');w.style.setProperty('--y',r.top+r.height/2+'px');w.textContent=m=='du'?'🂡':'♟';w.classList.remove('go');void w.offsetWidth;w.classList.add('go');beep(300,.35,'triangle',.08,720);
 setTimeout(()=>{setMd(m);CF.md=m;sv2();seR()},480);setTimeout(()=>w.classList.remove('go'),1100)};setMd(CF.md||'ch');
 
@@ -442,21 +461,22 @@ const dsu=c=>c/9|0,drk=c=>c%9,dbt=(c,a,t)=>dsu(c)==dsu(a)?drk(c)>drk(a):dsu(c)==
 const canA=c=>!DK.tb.length||(DK.tb.length<DK.lim&&DK.tb.some(x=>x.some(y=>y!=null&&drk(y)==drk(c)))),dLater=(f,t)=>{const id=DK.id;setTimeout(()=>DK.id==id&&f(),t)};
 function nx(i){let j=i;do{j=(j+1)%DK.p.length}while(DK.out.includes(j));return j}
 function dNew(N,nm,hs){dgid++;HS=hs||[0];ME=0;const n=N||NB+1,dk=[...Array(36).keys()].sort(()=>Math.random()-.5),p=Array.from({length:n},()=>dk.splice(0,6)),tr=dsu(dk[0]);let a=0,m=99;
-p.forEach((h,i)=>h.forEach(c=>{if(dsu(c)==tr&&drk(c)<m){m=drk(c);a=i}}));DK={id:dgid,p,dk,tr,out:[],names:nm||['Ты','Бот 1','Бот 2','Бот 3'].slice(0,n),hs:HS,tr2:VR,dl:1,end:0,tb:[],fresh:[]};$('#ov').hidden=1;
+p.forEach((h,i)=>h.forEach(c=>{if(dsu(c)==tr&&drk(c)<m){m=drk(c);a=i}}));DK={id:dgid,p,dk,tr,out:[],names:nm||['Ты','Бот 1','Бот 2','Бот 3'].slice(0,n),hs:HS,tr2:VR,cheat:(DN&&DN.cheat)|0,dl:1,end:0,tb:[],fresh:[]};$('#ov').hidden=1;
 $('#oa').hidden=0;if(new Date().getHours()<5)ach('night');dRound(a)}
 function mkAtt(a,d){const r=[a];let j=nx(d);while(j!=a){if(j!=d)r.push(j);j=nx(j)}return r}
 function dRound(a){DK.a=a;DK.d=nx(a);DK.att=mkAtt(a,DK.d);DK.tb=[];DK.lim=Math.min(6,DK.p[DK.d].length);DK.ph='att';DK.ai=0;DK.pc=0;DK.fresh=[];dDrive()}
-function dDrive(){dRender();if(DK.end||DK.ph=='wait')return;const c=DK.ph=='def'?DK.d:DK.att[DK.ai];if(DK.ph=='att'&&!DK.p[c].length)return dLater(()=>dPass(c),250);if(!HS.includes(c))dLater(()=>dBot(c),900)}
-function dPlay(i,c){DK.p[i]=DK.p[i].filter(x=>x!=c);DK.tb.push([c,null]);DK.fresh=[c];DK.ph='def';DK.pc=0;dDrive()}
-function dDef(i,c,u){DK.p[i]=DK.p[i].filter(x=>x!=c);DK.tb[u][1]=c;DK.fresh=[c];if(DK.tb.every(x=>x[1]!=null)){DK.ph='att';DK.ai=0;DK.pc=0;if(!DK.p[DK.d].length)return dEnd(1)}dDrive()}
-function dPass(){DK.pc++;DK.ai=(DK.ai+1)%DK.att.length;if(DK.pc>=DK.att.length)return dEnd(1);dDrive()}
-function dTake(i){DK.p[i].push(...DK.tb.flat().filter(x=>x!=null));DK.tb=[];dEnd(0)}
+function dDrive(){dRender();if(DK.end||DK.ph=='wait')return;const c=DK.ph=='def'?DK.d:DK.att[DK.ai];if(DK.ph=='att'&&(!DK.p[c].length||DK.tb.length&&HS.includes(c)&&!DK.p[c].some(canA)))return dLater(()=>dPass(c),DK.p[c].length?900:250);if(!HS.includes(c))dLater(()=>dBot(c),BD)}
+function dPlay(i,c){dMark(i);DK.p[i]=DK.p[i].filter(x=>x!=c);DK.tb.push([c,null]);DK.fresh=[c];DK.ph=DK.taking?'att':'def';DK.pc=0;dDrive()}
+function dDef(i,c,u){dMark(i);DK.p[i]=DK.p[i].filter(x=>x!=c);DK.tb[u][1]=c;DK.fresh=[c];if(DK.tb.every(x=>x[1]!=null)){DK.ph='att';DK.ai=0;DK.pc=0;if(!DK.p[DK.d].length)return dEnd(1)}dDrive()}
+function dPass(){DK.pc++;DK.ai=(DK.ai+1)%DK.att.length;if(DK.pc>=DK.att.length)return DK.taking?dTakeDone():dEnd(1);dDrive()}
+function dTake(i){DK.taking=1;DK.ph='att';DK.ai=0;DK.pc=0;DK.fresh=[];dDrive()}
+function dTakeDone(){const i=DK.d;DK.p[i].push(...DK.tb.flat().filter(x=>x!=null));DK.tb=[];DK.taking=0;dEnd(0)}
 function dEnd(ok){const d=DK.d;if(ok)DK.tb=[];[...DK.att,d].forEach(i=>{while(DK.dk.length&&DK.p[i].length<6)DK.p[i].push(DK.dk.pop())});
 if(!DK.dk.length)DK.p.forEach((h,i)=>{if(!h.length&&!DK.out.includes(i))DK.out.push(i)});
 const act=DK.p.map((_,i)=>i).filter(i=>!DK.out.includes(i));DK.ph='wait';DK.fresh=[];dRender();
-if(act.length<2)return dOver(act[0]);let na=ok?d:nx(d);if(DK.out.includes(na))na=nx(na);dLater(()=>dRound(na),ok?700:900)}
+if(act.length<2)return dOver(act[0]);let na=ok?d:nx(d);if(DK.out.includes(na))na=nx(na);dLater(()=>dRound(na),ok?1300:1500)}
 const canTr=c=>DK.tr2&&DK.ph=='def'&&DK.tb.length&&DK.tb.every(x=>x[1]==null&&drk(x[0])==drk(c))&&DK.p.length-DK.out.length>2&&DK.p[nx(DK.d)].length>DK.tb.length;
-function dTrans(i,c){DK.p[i]=DK.p[i].filter(x=>x!=c);DK.tb.push([c,null]);const n=nx(DK.d);DK.a=DK.d;DK.d=n;DK.att=mkAtt(DK.a,n);DK.lim=Math.min(6,DK.p[n].length);DK.ph='def';DK.ai=0;DK.pc=0;DK.fresh=[c];dDrive()}
+function dTrans(i,c){dMark(i);DK.p[i]=DK.p[i].filter(x=>x!=c);DK.tb.push([c,null]);const n=nx(DK.d);DK.a=DK.d;DK.d=n;DK.att=mkAtt(DK.a,n);DK.lim=Math.min(6,DK.p[n].length);DK.ph='def';DK.ai=0;DK.pc=0;DK.fresh=[c];dDrive()}
 function dResp(j,c){const u=DK.tb.findIndex(x=>x[1]==null);if(u>=0&&dbt(c,DK.tb[u][0],DK.tr)){dDef(j,c,u);return 1}if(canTr(c)){dTrans(j,c);return 1}return 0}
 function dPick(i){const h=DK.p[i],t=DK.tr;
 if(DK.ph=='def'){const u=DK.tb.findIndex(x=>x[1]==null),o=u<0?[]:h.filter(c=>dbt(c,DK.tb[u][0],t)).sort(srt),tr=h.filter(canTr).sort(srt)[0];
@@ -472,24 +492,25 @@ setTimeout(()=>{if(!DK||DK.id!=id)return;$('#ot').textContent=l==null?'Ничь�
 function dTap(c,el){if(DK.end||DK.ph=='wait')return;const cur=DK.ph=='def'?DK.d:DK.att[DK.ai];if(cur!=ME)return;const u=DK.tb.findIndex(x=>x[1]==null);
 if(!(DK.ph=='att'?canA(c):u>=0&&(dbt(c,DK.tb[u][0],DK.tr)||canTr(c)))){el.classList.remove('sh');void el.offsetWidth;el.classList.add('sh');beep(150,.1,'square',.05);return}
 beep(270,.09,'triangle',.12,170);navigator.vibrate&&navigator.vibrate(10);if(DN&&!DN.host){netD({t:DK.ph=='att'?'dp':'dd',c});return}DK.ph=='att'?dPlay(ME,c):dResp(ME,c)}
-function dFlip(fn){const P={};document.querySelectorAll('#dg [data-c]').forEach(e=>{P[e.dataset.c]=e.getBoundingClientRect()});fn();const k=$('#ddk .bk'),dr=k&&k.getBoundingClientRect();
-document.querySelectorAll('#dg [data-c]').forEach(e=>{if(!e.animate||e.classList.contains('dl'))return;const p=P[e.dataset.c],r=e.getBoundingClientRect(),o={duration:420,easing:'cubic-bezier(.3,1.2,.5,1)'};
-if(p){e.classList.remove('fi');const dx=p.left-r.left,dy=p.top-r.top;if(Math.abs(dx)+Math.abs(dy)>2)e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],o)}
-else if(e.parentNode.id=='dh'&&dr&&!DK.dl)e.animate([{transform:`translate(${dr.left-r.left}px,${dr.top-r.top}px) scale(.8)`,opacity:.2},{transform:'none',opacity:1}],o)})}
+function dFlip(fn){const P={};document.querySelectorAll('#dg [data-c]').forEach(e=>{P[e.dataset.c]=e.getBoundingClientRect()});fn();const k=$('#ddk .bk'),dr=k&&k.getBoundingClientRect(),sp=document.querySelector('.bt[data-s="'+DK.lp+'"]'),sr=sp&&sp.getBoundingClientRect();
+document.querySelectorAll('#dg [data-c]').forEach(e=>{if(!e.animate||e.classList.contains('dl'))return;const p=P[e.dataset.c],r=e.getBoundingClientRect(),o={duration:650,easing:'cubic-bezier(.25,.9,.3,1)'};
+if(p){e.classList.remove('fi');const dx=p.left-r.left,dy=p.top-r.top;if(Math.abs(dx)+Math.abs(dy)>2)e.animate([{transform:`translate(${dx}px,${dy}px) rotate(-4deg)`},{transform:'none'}],o)}
+else if(e.parentNode.className=='hrw'&&dr&&!DK.dl)e.animate([{transform:`translate(${dr.left-r.left}px,${dr.top-r.top}px) scale(.8)`,opacity:.2},{transform:'none',opacity:1}],o)
+else if(e.parentNode.className=='pr'&&sr){e.classList.remove('fi');e.animate([{transform:`translate(${sr.left+sr.width/2-r.left-r.width/2}px,${sr.top+sr.height/2-r.top-r.height/2}px) scale(.5) rotate(-12deg)`,opacity:.3},{transform:'none',opacity:1}],o)}})}
 function dRender(){if(DN&&DN.host)dSync();dFlip(dDraw)}
 function dDraw(){const T=DK.tr,cb=CF.cb,cur=DK.end||DK.ph=='wait'?-1:DK.ph=='def'?DK.d:DK.att[DK.ai],red=c=>dsu(c)==1||dsu(c)==2;
-const cd=(c,x,s)=>`<div class="cd${red(c)?' r':''}${drk(c)>4&&drk(c)<8?' fc':''}${drk(c)==8?' ac':''}${x||''}" data-c="${c}" style="${s||''}"><b>${DR[drk(c)]}</b>${FG[drk(c)]?`<em class="fg">${FG[drk(c)]}</em>`:''}<i>${DS[dsu(c)]}</i></div>`;
-$('#dbt').innerHTML=DK.names.map((n,i)=>i).filter(i=>i!=ME).map(i=>{const n=DK.names[i],h=DK.p[i].length;return `<div class="bt${cur==i?' on':''}"><b>${DK.hs.includes(i)?'👤':'🤖'} ${n}</b>${DK.out.includes(i)?' ✓':''}<div class="rw2">${('<i class="cd bk sm" data-cb="'+cb+'"></i>').repeat(Math.min(h,9))}</div><small>${h}</small></div>`}).join('');
+const cd=(c,x,s)=>{const r=drk(c),su=DS[dsu(c)],ix=`<b>${DR[r]}</b><s>${su}</s>`;return `<div class="cd${red(c)?' r':''}${r>4&&r<8?' fc':''}${r==8?' ac':''}${x||''}" data-c="${c}" style="${s||''}"><div class="ix">${ix}</div><div class="ix bx">${ix}</div>${r<5?`<div class="pp">${pips(r,su)}</div>`:r<8?`<div class="fgw">${FG[r]}</div>`:`<i>${su}</i>`}</div>`};
+$('#dbt').innerHTML=DK.names.map((n,i)=>i).filter(i=>i!=ME).map(i=>{const n=DK.names[i],h=DK.p[i].length;return `<div class="bt${cur==i?' on':''}" data-s="${i}"><b>${DK.hs.includes(i)?'👤':'🤖'} ${n}</b>${DK.out.includes(i)?' ✓':''}<div class="rw2">${('<i class="cd bk sm" data-cb="'+cb+'"></i>').repeat(Math.min(h,9))}</div><small>${h}</small></div>`}).join('');
 $('#ddk').innerHTML=`<div class="cd bk" data-cb="${cb}"></div><span>${DK.dk.length}</span>`+(DK.dk.length?cd(DK.dk[0]):`<div class="ts">${DS[T]}</div>`);
 $('#dtb').innerHTML=DK.tb.map(([a,d])=>`<div class="pr">${cd(a,DK.fresh.includes(a)?' fi':'')}${d!=null?cd(d,DK.fresh.includes(d)?' fi':''):''}</div>`).join('');
-const me=DK.p[ME].slice().sort((x,y)=>dsu(x)-dsu(y)||drk(x)-drk(y)),W=Math.min(innerWidth-30,490),w=Math.min(innerWidth*.15,62),ov=me.length>1?Math.min(-8,Math.floor((W-w)/(me.length-1)-w)):0,dl=DK.dl,u=DK.tb.findIndex(x=>x[1]==null),mA=cur==ME&&DK.ph=='att',mD=cur==ME&&DK.ph=='def';DK.dl=0;
-$('#dh').style.setProperty('--ov',ov+'px');
-$('#dh').innerHTML=me.map((c,k)=>cd(c,((mA?canA(c):mD&&(u>=0&&dbt(c,DK.tb[u][0],T)||canTr(c)))?' ok':'')+(dl?' dl':'')+(HC===c?' ht':''),dl?`animation-delay:${k*70}ms`:'')).join('');
-HC=null;$('#dpa').hidden=!(mA&&DK.tb.length);$('#dtk').hidden=!mD;
+const me=DK.p[ME].slice().sort((x,y)=>dsu(x)-dsu(y)||drk(x)-drk(y)),W=Math.min(innerWidth-30,490),w=Math.min(innerWidth*.15,62),dl=DK.dl,u=DK.tb.findIndex(x=>x[1]==null),mA=cur==ME&&DK.ph=='att',mD=cur==ME&&DK.ph=='def';DK.dl=0;
+const rows=me.length>9?[me.slice(0,Math.ceil(me.length/2)),me.slice(Math.ceil(me.length/2))]:[me];let ki=0;
+$('#dh').innerHTML=rows.map(r=>{const vis=Math.max(24,r.length>1?(W-w)/(r.length-1):w),ov=r.length>1?Math.min(-8,vis-w):0;return `<div class="hrw" style="--ov:${Math.floor(ov)}px">`+r.map(c=>cd(c,((mA?canA(c):mD&&(u>=0&&dbt(c,DK.tb[u][0],T)||canTr(c)))?' ok':'')+(dl?' dl':'')+(HC===c?' ht':''),dl?`animation-delay:${(ki++)*70}ms`:'')).join('')+'</div>'}).join('');
+HC=null;$('#dpa').textContent=DK.taking?'Готово':'Бито';$('#dpa').hidden=!(mA&&DK.tb.length);$('#dtk').hidden=!mD;
+$('#dcatch').hidden=!(DK.cheat&&DN&&DK.lastBy!=null&&DK.lastBy!=ME&&Date.now()-DK.lt<6000&&DK.ph!='wait'&&!DK.end);if(!$('#dcatch').hidden){clearTimeout(CTt);CTt=setTimeout(dRender,6100-(Date.now()-DK.lt))}
 $('#dtr').innerHTML=`Козырь <span style="color:${T==1||T==2?'#ff6b6b':'#fff'}">${DS[T]}</span>${DK.tr2?' · переводной':''}`;
-$('#dst').textContent=DK.end?'Игра окончена':cur==ME?(mD?'Отбивайся или «Беру»':DK.tb.length?'Подкидывай или «Бито»':'Твоя атака'):cur<0?'…':DK.names[cur]+(DK.ph=='def'?' отбивается…':' ходит…')}
-$('#dh').onclick=e=>{const el=e.target.closest('.cd');if(el)dTap(+el.dataset.c,el)};
-$('#dpa').onclick=()=>{if(DK.ph!='att'||DK.att[DK.ai]!=ME)return;DN&&!DN.host?netD({t:'dpass'}):dPass()};$('#dtk').onclick=()=>{if(DK.ph!='def'||DK.d!=ME)return;DN&&!DN.host?netD({t:'dtake'}):dTake(ME)};
+$('#dst').textContent=DK.end?'Игра окончена':cur==ME?(mD?'Отбивайся или «Беру»':DK.taking?'Соперник берёт: подкидывай или «Готово»':DK.tb.length?'Подкидывай или «Бито»':'Твоя атака'):cur<0?'…':DK.names[cur]+(DK.ph=='def'?' отбивается…':' ходит…');DK.fresh=[]}
+$('#dpa').onclick=()=>{if(DK.ph!='att'||DK.att[DK.ai]!=ME)return;ask(DK.taking?'Готово?':'Бито?','Больше подкидывать не будешь?',DK.taking?'Готово':'Бито',()=>{if(DK.ph=='att'&&DK.att[DK.ai]==ME)DN&&!DN.host?netD({t:'dpass'}):dPass()})};$('#dtk').onclick=()=>{if(DK.ph!='def'||DK.d!=ME)return;DN&&!DN.host?netD({t:'dtake'}):dTake(ME)};
 $('#dx').onclick=()=>DK.end?menu():ask('Выйти из партии?','Партия в Дурака не сохраняется.','Выйти',menu);
 const dAgain=()=>DN&&DN.host?dNew(DK.p.length,DK.names,DK.hs):dNew();
 $('#dr').onclick=()=>DN&&!DN.host?toast('Начать заново может только хозяин'):DK.end?dAgain():ask('Начать заново?','Текущая партия будет потеряна.','Начать',dAgain);
@@ -498,16 +519,17 @@ $('#nb').onclick=e=>{const n=e.target.dataset.n;if(!n)return;NB=+n;[...$('#nb').
 $('#np').onclick=e=>{const n=e.target.dataset.n;if(!n)return;[...$('#np').children].forEach(x=>x.classList.toggle('on',x.dataset.n==n))};
 function netClose(){try{conn&&conn.close();peer&&peer.destroy()}catch(e){}conn=peer=null;DN=null;HS=[0];ME=0}
 function netD(m){DN&&DN.cs.forEach(c=>{try{c.open&&c.send(m)}catch(e){}})}
-function dSync(){DN.cs.forEach((c,k)=>{const j=k+1,s=JSON.parse(JSON.stringify(DK));s.p=s.p.map((h,i)=>i==j?h:h.map(()=>-1));s.dk=s.dk.map((x,i)=>i?-1:x);s.me=j;try{c.open&&c.send({t:'ds',s})}catch(e){}})}
+function dSync(){DN.cs.forEach((c,k)=>{const j=k+1,s=JSON.parse(JSON.stringify(DK));s.p=s.p.map((h,i)=>i==j?h:h.map(()=>-1));s.dk=s.dk.map((x,i)=>i?-1:x);s.me=j;delete s.sus;try{c.open&&c.send({t:'ds',s})}catch(e){}})}
 async function dHost(){const np=+$('#np .on').dataset.n;olShow('Создаём комнату…');try{await loadPeer()}catch(e){return olShow('Не удалось загрузить сетевой модуль. Проверь интернет и VPN.')}
-const id='chd'+Math.random().toString(36).slice(2,8);peer=new Peer(id,PO);DN={host:1,cs:[],np,nm:[PRO().c]};
+const id='chd'+Math.random().toString(36).slice(2,8);peer=new Peer(id,PO);DN={host:1,cs:[],np,nm:[PRO().c],cheat:CHT};
 peer.on('open',()=>olShow('Отправь ссылку друзьям. Нужно игроков, кроме тебя: '+(np-1)+'. Партия начнётся сама.',location.origin+location.pathname+'#d='+id));
 peer.on('connection',c=>{if(!DN||DN.cs.length>=np-1||DN.st){c.on('open',()=>c.close());return}DN.cs.push(c);c.on('data',d=>dHostRecv(d,c));c.on('close',()=>dLeft(c))});
 peer.on('error',()=>olShow('Ошибка сети. Попробуй ещё раз.'))}
-function dStart(){$('#ol').hidden=1;mode='du';$('#menu').hidden=1;$('#dg').hidden=0;const n=DN.np;dNew(n,DN.nm.slice(0,n),[...Array(n).keys()])}
+function dStart(){$('#ol').hidden=1;mode='du';$('#menu').hidden=1;$('#dg').hidden=0;const n=DN.np;dNew(n,DN.nm.slice(0,n),[...Array(n).keys()]);if(DN.cheat)toast('Жульничество: удерживай карту, чтобы сходить нечестно. Заметил — жми «Поймал!»')}
 function dHostRecv(d,c){const j=DN.cs.indexOf(c)+1;if(d.t=='n'){DN.nm[j]=String(d.n).slice(0,14);if(DN.nm.filter(x=>x).length==DN.np&&!DN.st){DN.st=1;dStart()}return}
-if(!DK||DK.end||DK.ph=='wait')return;const cur=DK.ph=='def'?DK.d:DK.att[DK.ai];if(cur!=j)return;
-if(d.t=='dp'&&DK.ph=='att'&&DK.p[j].includes(d.c)&&canA(d.c))dPlay(j,d.c);
+if(!DK||DK.end||DK.ph=='wait')return;if(d.t=='dcatch'){dCatch(j);return}const cur=DK.ph=='def'?DK.d:DK.att[DK.ai];if(cur!=j)return;
+if(d.t=='dc'&&DK.cheat&&DK.p[j].includes(d.c))dCheatPlay(j,d.c);
+else if(d.t=='dp'&&DK.ph=='att'&&DK.p[j].includes(d.c)&&canA(d.c))dPlay(j,d.c);
 else if(d.t=='dd'&&DK.ph=='def'&&DK.p[j].includes(d.c))dResp(j,d.c);
 else if(d.t=='dpass'&&DK.ph=='att'&&DK.tb.length)dPass();else if(d.t=='dtake'&&DK.ph=='def')dTake(j)}
 function dLeft(c){const j=DN&&DN.cs.indexOf(c)+1;if(!j||!DK||DK.end||mode!='du')return;HS=HS.filter(x=>x!=j);DK.hs=HS;toast(DK.names[j]+' вышел, теперь играет бот');const cur=DK.ph=='def'?DK.d:DK.att[DK.ai];if(cur==j)dDrive();else dRender()}
@@ -516,13 +538,36 @@ peer=new Peer(undefined,PO);DN={host:0,cs:[]};peer.on('open',()=>{const c=peer.c
 c.on('open',()=>{c.send({t:'n',n:PRO().c});olShow('Подключились. Ждём остальных игроков…')});c.on('data',dGuestRecv);
 c.on('close',()=>{if(DN&&!DN.host&&mode=='du'&&!(DK&&DK.end)){toast('Хозяин вышел из игры');menu()}})});
 peer.on('error',()=>olShow('Не удалось подключиться. Попроси друга создать новую ссылку.'))}
-function dGuestRecv(d){if(d.t!='ds')return;const s=d.s,pe=DK&&DK.id==s.id&&DK.end;ME=s.me;HS=s.hs;DK=s;
+function dGuestRecv(d){if(d.t!='ds')return;const s=d.s,pe=DK&&DK.id==s.id&&DK.end,nw=!DK||DK.id!=s.id;s.lt=(DK&&DK.id==s.id&&DK.lseq==s.lseq)?DK.lt:Date.now();if(DK&&DK.id==s.id&&s.mseq!=DK.mseq&&s.msg)toast(s.msg);if(nw&&s.cheat)toast('Жульничество: удерживай карту, чтобы сходить нечестно');ME=s.me;HS=s.hs;DK=s;
 if(mode!='du'||$('#dg').hidden){mode='du';$('#ol').hidden=1;$('#menu').hidden=1;$('#dg').hidden=0}
 if(!s.end){$('#ov').hidden=1;$('#oa').hidden=1}dRender();if(s.end&&!pe)dFin()}
 $('#dpo').onclick=dHost;$('#dhn').onclick=dHint;$('#vr').onclick=e=>{const v=e.target.dataset.v;if(v==null)return;VR=+v;[...$('#vr').children].forEach(x=>x.classList.toggle('on',x.dataset.v==v))};
 [$('#se'),$('#sg'),$('#ol')].forEach(o=>o.onclick=e=>{if(e.target==o){o.hidden=1;if(o.id=='ol')netClose()}});
 if(/^#d=/.test(location.hash)){const id=location.hash.slice(3);history.replaceState(null,'',location.pathname);setMd('du');setTimeout(()=>dJoin(id),2500)}
 $('#oa').onclick=()=>{if(mode=='du')dAgain();else if(mode=='net'){netSend({t:'a'});again()}else init()};
+var CHT=0,CTt=null,FORCE=0,LPt=null,LPc=null,BD=1700;
+function pips(r,su){const L=[[0,0],[1,0],[0,.5],[1,.5],[0,1],[1,1]],M=[[0,0],[1,0],[0,1/3],[1,1/3],[0,2/3],[1,2/3],[0,1],[1,1]],P=[L,[...L,[.5,.25]],[...L,[.5,.25],[.5,.75]],[...M,[.5,.5]],[...M,[.5,1/6],[.5,5/6]]][r];return P.map(([x,y])=>`<s class="${y>.5?'u':''}" style="left:${x*100}%;top:${y*100}%">${su}</s>`).join('')}
+function dMark(i){DK.lp=i;DK.lastBy=i;DK.lseq=(DK.lseq||0)+1;DK.lt=Date.now();DK.sus=0}
+function dCheatPlay(j,c){if(DK.ph=='att'){const ok=canA(c);dPlay(j,c);if(!ok)DK.sus=1}else if(DK.ph=='def'){const u=DK.tb.findIndex(x=>x[1]==null);if(u<0)return;const ok=dbt(c,DK.tb[u][0],DK.tr);dDef(j,c,u);if(!ok)DK.sus=1}}
+function dCheat(c){if(DK.end||DK.ph=='wait')return;const cur=DK.ph=='def'?DK.d:DK.att[DK.ai];if(cur!=ME)return toast('Сейчас не твой ход');navigator.vibrate&&navigator.vibrate([20,40,20]);DN&&!DN.host?netD({t:'dc',c}):dCheatPlay(ME,c)}
+function dCatch(j){if(!DK||DK.end||DK.ph=='wait'||DK.lastBy==null||DK.lastBy==j||Date.now()-DK.lt>6500)return;const by=DK.lastBy;DK.lastBy=null;DK.mseq=(DK.mseq||0)+1;
+if(DK.sus){DK.sus=0;DK.msg=`${DK.names[j]} поймал ${DK.names[by]} на жульничестве! Тот забирает карты со стола`;DK.p[by].push(...DK.tb.flat().filter(x=>x!=null));DK.tb=[];DK.taking=0;toast(DK.msg);dEnd(by==DK.d?0:1)}
+else{DK.msg=`${DK.names[j]} ошибся: жульничества не было, он берёт 2 карты`;for(let k=0;k<2&&DK.dk.length;k++)DK.p[j].push(DK.dk.pop());toast(DK.msg);dRender()}}
+$('#dcatch').onclick=()=>{DN&&!DN.host?netD({t:'dcatch'}):dCatch(ME);$('#dcatch').hidden=1};
+$('#ch2').onclick=e=>{const c=e.target.dataset.c;if(c==null)return;CHT=+c;[...$('#ch2').children].forEach(x=>x.classList.toggle('on',x.dataset.c==c))};
+$('#dh').onpointerdown=e=>{const el=e.target.closest('.cd');if(!el)return;const c=+el.dataset.c;if(!(DK&&DK.cheat&&DN)){dTap(c,el);return}LPc=c;LPt=setTimeout(()=>{LPt=null;dCheat(c)},500)};
+$('#dh').onpointerup=()=>{if(LPt){clearTimeout(LPt);LPt=null;const el=document.querySelector('#dh [data-c="'+LPc+'"]');if(el)dTap(LPc,el)}};
+$('#dh').onpointerleave=$('#dh').onpointercancel=()=>{clearTimeout(LPt);LPt=null};
+function doRemark(){if(!hist.length)return;const s=hist.pop();b=s.b.slice();turn=s.turn;last=s.last;qm=s.qm;missed=[];sel=cur=null;over=0;draw=0;$('#ov').hidden=1;build();FORCE=1;busy=0;render();
+if(mode=='bot'&&turn==-1){busy=1;(g=>setTimeout(()=>g==gid&&bm(),700))(gid)}}
+function bot(){const P=[.5,.8,.97];if(missed.length&&Math.random()<P[lvl-1]){doRemark();toast('Бот: «Замечание!» Ход возвращён, бей обязательно');return}bm()}
+function recv(d){if(busy&&d.t!='e'&&d.t!='n')return setTimeout(()=>recv(d),150);
+if(d.t=='m')fin(d.m);else if(d.t=='r'){doRemark();toast('Соперник сделал замечание: бей обязательно')}else if(d.t=='n'){on=d.n;render()}else if(d.t=='e')fly(d.e);else if(d.t=='a')again()}
+$('#brm').onclick=()=>{if(over||busy||mode=='du'||cur)return;if(!missed.length||(mode=='net'&&turn!=my))return toast('Нарушения не было');if(mode=='net')netSend({t:'r'});doRemark();ach('huff');toast('Замечание принято: ход возвращён, соперник обязан бить')};
+document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('dragstart',e=>e.preventDefault());
+document.addEventListener('selectstart',e=>{if(!(e.target.closest&&e.target.closest('input')))e.preventDefault()});
+document.addEventListener('click',e=>{const k=e.target.closest&&e.target.closest('button');if(!k)return;k.classList.remove('hop');void k.offsetWidth;k.classList.add('hop');setTimeout(()=>k.classList.remove('hop'),560)});
+(function(){let k=0;$('#it').innerHTML='Российские|Шашки & Карты'.split('|').map(w=>`<div class="wl">${[...w].map(c=>`<span style="--i:${k++}">${c==' '?'&nbsp;':c=='&'?'&amp;':c}</span>`).join('')}</div>`).join('')})();
 hdr();
 </script></body>
 </html>
