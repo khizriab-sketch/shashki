@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><title>Российские Шашки &amp; Карты</title>
+<html lang="ru"><head><meta charset="utf-8"><title>Шашки &amp; Карты</title>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
@@ -212,9 +212,28 @@ body{transition:background .6s}
 #dh{flex-direction:column;align-items:center;gap:6px}.hrw{display:flex;justify-content:center}
 .bt{touch-action:manipulation}
 #intro h1{flex-direction:column;align-items:center;font-size:30px;text-align:center}.wl{display:flex}
+.cd{width:min(17vw,68px);font-size:calc(min(17vw,68px)*.2)}
+.cd .ix{left:.25em;top:.15em}.cd .ix.bx{left:auto;top:auto;right:.25em;bottom:.15em}
+.cd .pp{inset:14% 35%}.cd .pp s{font-size:1.1em}
+.cd.ac i{font-size:3em}
+.cd .fgw{inset:16% 24%}.cd .fgw svg{width:112%}
+.pr{width:calc(min(17vw,68px) + 14px);height:calc(min(17vw,68px)*1.4 + 32px)}
+[data-cb="0"]{background:repeating-linear-gradient(45deg,#222 0 6px,#7a7a7a 6px 12px)}
+#intro h1{font-size:38px}
+.cd.bk[data-cb="0"],.sw[data-cb="0"]{background:repeating-linear-gradient(45deg,#222 0 6px,#7a7a7a 6px 12px)}
+.cd.bk[data-cb="1"],.sw[data-cb="1"]{background:radial-gradient(circle,#fff 0 12%,#111 13% 40%,#fff 41% 44%,#111 45%)}
+.cd.bk[data-cb="2"],.sw[data-cb="2"]{background:linear-gradient(135deg,#7db4ff,#5b3cff)}
+.cd.bk[data-cb="3"],.sw[data-cb="3"]{background:repeating-radial-gradient(circle,#c58bff 0 5px,#2a1550 5px 10px)}
+.cd.bk[data-cb="4"],.sw[data-cb="4"]{background:repeating-conic-gradient(#8e1b2c 0 25%,#c9364a 0 50%) 0 0/14px 14px}
+.cd.bk[data-cb="5"],.sw[data-cb="5"]{background:linear-gradient(#d9a52b 1px,transparent 1px) 0 0/10px 10px,linear-gradient(90deg,#d9a52b 1px,transparent 1px) 0 0/10px 10px,#111}
+.cd.bk[data-cb="6"],.sw[data-cb="6"]{background:repeating-radial-gradient(circle at 0 100%,#0f5a46 0 6px,#1f8a6a 6px 12px)}
+.cd.bk[data-cb="7"],.sw[data-cb="7"]{background:radial-gradient(circle,#fff 0 1.5px,transparent 2px) 0 0/12px 12px,linear-gradient(160deg,#1b2a6b,#0b1033)}
+.cd.bk{box-shadow:0 4px 10px #000a,inset 0 0 0 2px #0006}
+#g.d3 .bd{transform-origin:50% 100%;margin:-17% 0 0}
+#g.d3 .bd{margin:-24% 0 26px}
 .cd.sh{animation:shk .3s}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 </style></head><body>
-<main id="menu"><div class="hr"><button class="chip" id="pc"></button><button class="chip" id="sb">⚙</button></div><div class="logo"><i class="dot wh"></i><i class="dot bl"></i></div><h1 style="font-size:32px;line-height:1.08">Российские Шашки &amp; Карты</h1><p class="sub" id="sub">Русские шашки с «фуком»</p>
+<main id="menu"><div class="hr"><button class="chip" id="pc"></button><button class="chip" id="sb">⚙</button></div><div class="logo"><i class="dot wh"></i><i class="dot bl"></i></div><h1 style="font-size:40px">Шашки &amp; Карты</h1><p class="sub" id="sub">Русские шашки с «фуком»</p>
 <div class="seg chm" id="lv"><button data-l="1">Лёгкий</button><button data-l="2" class="on">Средний</button><button data-l="3">Сложный</button></div>
 <button class="big o chm" id="pr" hidden>Продолжить партию</button><button class="big o" id="pi" hidden>Установить приложение</button><button class="big chm" id="pb">Играть с ботом</button>
 <button class="big o chm" id="p2">Вдвоём на одном телефоне</button><button class="big o chm" id="po">Играть по ссылке (онлайн)</button>
@@ -503,7 +522,7 @@ const cd=(c,x,s)=>{const r=drk(c),su=DS[dsu(c)],ix=`<b>${DR[r]}</b><s>${su}</s>`
 $('#dbt').innerHTML=DK.names.map((n,i)=>i).filter(i=>i!=ME).map(i=>{const n=DK.names[i],h=DK.p[i].length;return `<div class="bt${cur==i?' on':''}" data-s="${i}"><b>${DK.hs.includes(i)?'👤':'🤖'} ${n}</b>${DK.out.includes(i)?' ✓':''}<div class="rw2">${('<i class="cd bk sm" data-cb="'+cb+'"></i>').repeat(Math.min(h,9))}</div><small>${h}</small></div>`}).join('');
 $('#ddk').innerHTML=`<div class="cd bk" data-cb="${cb}"></div><span>${DK.dk.length}</span>`+(DK.dk.length?cd(DK.dk[0]):`<div class="ts">${DS[T]}</div>`);
 $('#dtb').innerHTML=DK.tb.map(([a,d])=>`<div class="pr">${cd(a,DK.fresh.includes(a)?' fi':'')}${d!=null?cd(d,DK.fresh.includes(d)?' fi':''):''}</div>`).join('');
-const me=DK.p[ME].slice().sort((x,y)=>dsu(x)-dsu(y)||drk(x)-drk(y)),W=Math.min(innerWidth-30,490),w=Math.min(innerWidth*.15,62),dl=DK.dl,u=DK.tb.findIndex(x=>x[1]==null),mA=cur==ME&&DK.ph=='att',mD=cur==ME&&DK.ph=='def';DK.dl=0;
+const me=DK.p[ME].slice().sort((x,y)=>dsu(x)-dsu(y)||drk(x)-drk(y)),W=Math.min(innerWidth-30,490),w=Math.min(innerWidth*.17,68),dl=DK.dl,u=DK.tb.findIndex(x=>x[1]==null),mA=cur==ME&&DK.ph=='att',mD=cur==ME&&DK.ph=='def';DK.dl=0;
 const rows=me.length>9?[me.slice(0,Math.ceil(me.length/2)),me.slice(Math.ceil(me.length/2))]:[me];let ki=0;
 $('#dh').innerHTML=rows.map(r=>{const vis=Math.max(24,r.length>1?(W-w)/(r.length-1):w),ov=r.length>1?Math.min(-8,vis-w):0;return `<div class="hrw" style="--ov:${Math.floor(ov)}px">`+r.map(c=>cd(c,((mA?canA(c):mD&&(u>=0&&dbt(c,DK.tb[u][0],T)||canTr(c)))?' ok':'')+(dl?' dl':'')+(HC===c?' ht':''),dl?`animation-delay:${(ki++)*70}ms`:'')).join('')+'</div>'}).join('');
 HC=null;$('#dpa').textContent=DK.taking?'Готово':'Бито';$('#dpa').hidden=!(mA&&DK.tb.length);$('#dtk').hidden=!mD;
@@ -567,7 +586,7 @@ $('#brm').onclick=()=>{if(over||busy||mode=='du'||cur)return;if(!missed.length||
 document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('dragstart',e=>e.preventDefault());
 document.addEventListener('selectstart',e=>{if(!(e.target.closest&&e.target.closest('input')))e.preventDefault()});
 document.addEventListener('click',e=>{const k=e.target.closest&&e.target.closest('button');if(!k)return;k.classList.remove('hop');void k.offsetWidth;k.classList.add('hop');setTimeout(()=>k.classList.remove('hop'),560)});
-(function(){let k=0;$('#it').innerHTML='Российские|Шашки & Карты'.split('|').map(w=>`<div class="wl">${[...w].map(c=>`<span style="--i:${k++}">${c==' '?'&nbsp;':c=='&'?'&amp;':c}</span>`).join('')}</div>`).join('')})();
+(function(){let k=0;$('#it').innerHTML=['Шашки & Карты'].map(w=>`<div class="wl">${[...w].map(c=>`<span style="--i:${k++}">${c==' '?'&nbsp;':c=='&'?'&amp;':c}</span>`).join('')}</div>`).join('')})();
 hdr();
 </script></body>
 </html>
